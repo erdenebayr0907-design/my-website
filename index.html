@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Манай Ангийн Танилцуулга</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #0f172a;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background-color: #1e293b;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 85%;
+      max-width: 360px;
+    }
+    .profile-img {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      color: #38bdf8;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    p {
+      color: #cbd5e1;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    button {
+      background-color: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    #msg {
+      margin-top: 15px;
+      color: #4ade80;
+      font-weight: bold;
+    }
+    .nav-link {
+      display: block;
+      margin-top: 18px;
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="profile-img">🏫</div>
+    <h1>Сайн уу, ангийнхаан!uidsandaa hiiw hate awhku shuu guys 👋</h1>
+    <p>Намайг Эрдэнэбаяр гэдэг. Би өөрөө код бичиж, ангийнхандаа зориулсан вэб сайт хийлээ.</p>
+    <p>mnai angi bol nandin erdene bagshtai 8-10 24 ohin 22 howguuntei yuul hiiged bnda bi ahhaah.</p>
+
+    <button onclick="salute()">hello guys hahah</button>
+    <p id="msg"></p>
+
+    <a class="nav-link" href="about.html">next→</a>
+  </div>
+
+  <script>
+    function salute() {
+      document.getElementById('msg').innerText = 'Манай анги хамгийн шилдэг нь! 🚀';
+    }
+  </script>
+</body>
+</html>
