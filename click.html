@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Хурдан Дарах Тоглоом ⚡</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #0f172a;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background-color: #1e293b;
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+      width: 85%;
+      max-width: 360px;
+    }
+    h1 { color: #f472b6; font-size: 22px; margin-bottom: 8px; }
+    p { color: #cbd5e1; font-size: 14px; line-height: 1.5; }
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      background-color: #0f172a;
+      padding: 12px;
+      border-radius: 12px;
+      margin: 14px 0;
+      font-weight: bold;
+    }
+    .stats span { color: #38bdf8; }
+    #tapBtn {
+      width: 100%;
+      background-color: #f472b6;
+      color: #0f172a;
+      border: none;
+      padding: 18px;
+      border-radius: 14px;
+      font-weight: bold;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    #tapBtn:disabled {
+      background-color: #475569;
+      color: #cbd5e1;
+      cursor: not-allowed;
+    }
+    .reset-btn {
+      background-color: #334155;
+      color: #38bdf8;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    #msg {
+      margin-top: 12px;
+      font-weight: bold;
+      font-size: 14px;
+      color: #4ade80;
+      min-height: 20px;
+    }
+    .nav {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .nav a {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div style="font-size: 42px;">⚡</div>
+    <h1>Хурдан Дарах Тоглоом</h1>
+    <p><b>10 секундийн</b> дотор доорх товчийг аль болох олон удаа дар!</p>
+
+    <div class="stats">
+      <div>Оноо: <span id="score">0</span></div>
+      <div>Хугацаа: <span id="time">10.0</span>с</div>
+    </div>
+
+    <button id="tapBtn" onclick="handleTap()">ЭНД ДАР! 🔥</button>
+    <br>
+    <button class="reset-btn" onclick="resetClickGame()">Дахин эхлэх</button>
+
+    <p id="msg"></p>
+
+    <div class="nav">
+      <a href="game.html">← Тоо таах тоглоом руу</a>
+      <a href="index.html">🏠 Нүүр хуудас руу буцах</a>
+    </div>
+  </div>
+
+  <script>
+    let score = 0;
+    let timeLeft = 10.0;
+    let timer = null;
+    let finished = false;
+
+    function handleTap() {
+      if (finished) return;
+
+      if (!timer) {
+        timer = setInterval(() => {
+          timeLeft = Math.max(0, (timeLeft - 0.1)).toFixed(1);
+          document.getElementById('time').innerText = timeLeft;
+
+          if (Number(timeLeft) <= 0) {
+            clearInterval(timer);
+            timer = null;
+            finished = true;
+            document.getElementById('tapBtn').disabled = true;
+            showResult();
+          }
+        }, 100);
+      }
+
+      score++;
+      document.getElementById('score').innerText = score;
+    }
+
+    function showResult() {
+      const msgEl = document.getElementById('msg');
+      if (score >= 70) {
+        msgEl.innerText = '🏆 Гайхалтай хурдан! ' + score + ' удаа дарлаа!';
+      } else if (score >= 40) {
+        msgEl.innerText = '🔥 Сайн байна! Нийт ' + score + ' оноо авлаа.';
+      } else {
+        msgEl.innerText = '😄 Эхлэл гоё байна! ' + score + ' оноо — дахиад оролдоод үз!';
+      }
+    }
+
+    function resetClickGame() {
+      clearInterval(timer);
+      timer = null;
+      score = 0;
+      timeLeft = 10.0;
+      finished = false;
+      document.getElementById('score').innerText = '0';
+      document.getElementById('time').innerText = '10.0';
+      document.getElementById('msg').innerText = '';
+      document.getElementById('tapBtn').disabled = false;
+    }
+  </script>
+</body>
+</html>
